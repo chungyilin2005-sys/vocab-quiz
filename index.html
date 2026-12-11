@@ -109,6 +109,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .rep .stamp{font-size:.8rem;color:var(--muted);margin-top:.75rem}
 .bk textarea{width:100%;min-height:6rem;font:inherit;font-size:.85rem;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:8px;padding:.5rem}
 .bk h3{font-size:1rem;margin:1.25rem 0 .25rem}
+.install{border:1.5px solid var(--red);background:var(--red-soft);border-radius:12px;padding:.85rem 1rem;margin:0 0 1rem}
+.install p{margin:0 0 .6rem}
+.install .btns{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
 footer{max-width:40rem;margin:0 auto;padding:0 1.25rem 2.5rem;color:var(--muted);font-size:.85rem}
 footer a{color:var(--muted)}
 </style>
@@ -118,6 +121,7 @@ footer a{color:var(--muted)}
 <section class="sheet">
   <h1>學測英文單字練習</h1>
   <p class="lead">整理自 106–115 學年度學測與指考英文試題的高頻單字、片語與綜合測驗。作答後可看解析、歷屆例句與中譯。</p>
+  <div id="install" class="install" hidden></div>
   <div id="study" class="study" hidden></div>
   <h2 class="sec">單字與片語</h2>
   <ul class="banks">

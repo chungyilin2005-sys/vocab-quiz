@@ -176,6 +176,7 @@ Billy 希望學生能把網站安裝到手機主畫面、沒網路也能練習�
   - 外部網址（GIPHY、`?src=` 題庫）和 `tools/` 頁面不經過快取。
 - **改了頁面、題庫、圖示或音檔之後要跑 `node tools/build-sw.mjs`**，它會重寫 `sw.js` 的檔案清單、`VERSION`（頁面等內容的雜湊）和 `AUDIO_VERSION`（音檔內容的雜湊）。`AUDIO_VERSION` 變了，手機上存過的舊音檔才會整批清掉；只從 GitHub 網頁上傳重做的音檔而沒跑這個指令，聽過該字的學生會繼續聽到舊音檔。`node tools/build-sw.mjs check` 只檢查不改檔。
 - 本機開發（localhost／127.0.0.1）預設不註冊 Service Worker，網址加 `?sw` 才註冊；file:// 一律不註冊。
+- 首頁「安裝到手機」卡片（`index.html` 的 `#install`，邏輯在 `pwa.js`）：Chrome 不一定主動跳安裝提示，所以自己做按鈕。瀏覽器送出 `beforeinstallprompt` 才顯示，按下去叫出安裝視窗；iPhone／iPad 沒有這個事件，改顯示「分享 → 加入主畫面」說明。用安裝好的 App 開啟、或按過「不用了」（`pwa:installDismissed`，不在備份範圍）就不顯示。本機測試可以在主控台自己 `dispatchEvent` 一個假的 `beforeinstallprompt`（加上 `prompt`、`userChoice`）。
 - 測試：Claude 桌面版的內建瀏覽器不支援 Service Worker，要用 Edge headless＋CDP 測。Edge 的「模擬離線」擋不住 Service Worker 自己發的請求，測離線要真的關掉本機伺服器。
 - 學習紀錄（localStorage）和 Service Worker 無關，做成 PWA 前後都不受影響。注意 Android 上「安裝的 App」和 Chrome 分頁共用同一份 localStorage，但 iOS 加到主畫面後是另一份。
 
