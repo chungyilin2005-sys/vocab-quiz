@@ -14,6 +14,10 @@
 ```
 index.html             首頁，分「單字與片語」「文法」兩區；上方是每日目標、連續天數、打卡日曆、學習週報與備份
 icon-192.png           加到手機主畫面時的捷徑圖示（各頁共用）
+icon-512.png、icon-maskable-512.png  PWA 用的大圖示（maskable 給 Android 裁成圓形，內容縮在中間 80%）
+manifest.webmanifest   PWA 設定（App 名稱、圖示、全螢幕），見 5-7
+pwa.js                 四個頁面共用，註冊 sw.js
+sw.js                  離線快取（Service Worker），檔案清單由 tools/build-sw.mjs 產生
 vocab-quiz.html        單字／片語測驗（單一檔案，含 CSS、JS、內嵌字型）
 grammar-practice.html  綜合測驗歷屆題庫：練習模式＋測驗模式
 grammar-exam.html      文法專題測驗：50 題原創考卷（另一個對話製作後搬入）
@@ -26,6 +30,7 @@ audio/A|B|C|P/*.mp3    單字與片語發音（Kokoro af_heart），見 5-6
 tools/csv-to-json.html Excel 母檔（另存 CSV）轉 JSON，五份母檔都適用
 tools/check.html       題庫檢查工具
 tools/make_audio.py    產生 audio/ 的音檔（開發用，在本機執行）
+tools/build-sw.mjs     產生 sw.js 的快取清單與版本號（開發用，在本機執行）
 README.md              給人看的使用與上傳說明
 AGENTS.md              本檔
 CLAUDE.md              只指向本檔
@@ -159,6 +164,21 @@ Billy 的孩子反映作答不有趣，提議每 5 題放 K-pop 梗圖，因此�
 - **Kokoro 自動音標念錯的字**：放在 `PHONEME_FIX`（例如 species 中間的 ʃ、exclaim 字首弱化）。Kokoro 有時會在開頭多念一小段像「ㄜ」的聲音，s 開頭的字可加進 `TRIM_TO_FRICATIVE`，產生後自動剪到第一個摩擦音。以上都經 Billy 試聽確認；試聽對照頁做在未納入版控的 `tts-samples/`。
 - **手動提供的音檔**：`MANUAL_AUDIO` 裡的字（目前只有 pea，Kokoro 尾音會拖出「ㄜ」，改用 Billy 提供的 Edge TTS 檔案，聲音和其他字不同）程式一律不重做，加 `--force` 也一樣。
 
+## 5-7. PWA 與離線（2026-12）
+
+Billy 希望學生能把網站安裝到手機主畫面、沒網路也能練習，所以做成 PWA（作法參考同作者的 kana-quiz）。
+
+- 四個頁面的 `<head>` 都有 `manifest.webmanifest` 連結和 `<script src="pwa.js" defer>`。新增頁面時要一起加，並把頁面加進 `tools/build-sw.mjs` 的 `ENTRIES`。
+- `sw.js` 的快取策略：
+  - 頁面、`pwa.js`、`data/*.json`：安裝時預先快取。平常**先連網**拿最新並更新快取，連網失敗或超過 3 秒才讀快取。這樣設計是因為 Billy 常從 GitHub 網頁直接上傳檔案（不會跑 build-sw），先讀快取的話學生會一直看到舊版。
+  - 圖示、manifest：先讀快取。
+  - 音檔：Billy 選擇「點過才存」（不預先下載 17 MB，省學生流量）。沒存過又離線時請求失敗，`speak()` 原本的 fallback 會改用裝置語音。`<audio>` 會送 Range 請求，`sw.js` 改用不帶 Range 的請求下載完整檔案再存（206 回應不能放進快取）。
+  - 外部網址（GIPHY、`?src=` 題庫）和 `tools/` 頁面不經過快取。
+- **改了頁面、題庫、圖示或音檔之後要跑 `node tools/build-sw.mjs`**，它會重寫 `sw.js` 的檔案清單、`VERSION`（頁面等內容的雜湊）和 `AUDIO_VERSION`（音檔內容的雜湊）。`AUDIO_VERSION` 變了，手機上存過的舊音檔才會整批清掉；只從 GitHub 網頁上傳重做的音檔而沒跑這個指令，聽過該字的學生會繼續聽到舊音檔。`node tools/build-sw.mjs check` 只檢查不改檔。
+- 本機開發（localhost／127.0.0.1）預設不註冊 Service Worker，網址加 `?sw` 才註冊；file:// 一律不註冊。
+- 測試：Claude 桌面版的內建瀏覽器不支援 Service Worker，要用 Edge headless＋CDP 測。Edge 的「模擬離線」擋不住 Service Worker 自己發的請求，測離線要真的關掉本機伺服器。
+- 學習紀錄（localStorage）和 Service Worker 無關，做成 PWA 前後都不受影響。注意 Android 上「安裝的 App」和 Chrome 分頁共用同一份 localStorage，但 iOS 加到主畫面後是另一份。
+
 ## 6. 不可破壞的設計決策
 
 | 決策 | 理由 |
@@ -188,6 +208,7 @@ Billy 的孩子反映作答不有趣，提議每 5 題放 K-pop 梗圖，因此�
 5. 改了檢查規則或解析格式時，`vocab-quiz.html` 與 `tools/check.html` 的對應函式（`senses`、`overlaps`、`confusableMap`）要同步修改。
 6. 改了 A、B、C 級的單字資料（詞性、例句、中文等）之後，要同步舊站，見下一節。
 7. 新增單字、片語或改拼字後，執行 `tools/make_audio.py` 補做音檔（見 5-6），並確認 `audio/` 的檔案數和題庫字數相同。
+8. 最後執行 `node tools/build-sw.mjs`，更新離線快取的清單與版本號（見 5-7）。commit 前用 `node tools/build-sw.mjs check` 確認是最新的。
 
 ## 7-2. 舊站 gsat-english-site 的同步
 
@@ -204,7 +225,7 @@ Billy 另有一個舊站 `chungyilin2005-sys/gsat-english-site`（網址 `https:
 - 路徑區分大小寫：`data/A.json` 不能寫成 `Data/a.json`。
 - Billy 曾發生把資料夾「裡面的檔案」拖進 GitHub，導致檔案全部落在最外層、網站 404。指導上傳時要強調拖曳**資料夾本身**，並在完成後確認最外層的結構。
 - GitHub 網頁沒有移動檔案的功能；搬移方法是編輯檔案時在檔名欄前面加上 `data/`。
-- 更新後若畫面沒變，請使用者按 Ctrl＋F5。
+- 更新後若畫面沒變，請使用者按 Ctrl＋F5。做成 PWA 後頁面會先連網拿最新，正常情況重新整理一次就會更新。
 
 ## 9. 已知問題與待辦
 

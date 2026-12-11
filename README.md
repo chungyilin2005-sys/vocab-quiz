@@ -9,6 +9,9 @@ index.html             首頁（含每日目標、打卡日曆、學習週報、
 vocab-quiz.html        單字／片語測驗
 grammar-practice.html  綜合測驗歷屆題庫（練習模式、測驗模式）
 grammar-exam.html      文法專題測驗（50 題原創考卷）
+manifest.webmanifest   安裝到手機主畫面的設定（App 名稱、圖示）
+pwa.js、sw.js          離線功能（沒網路也能練習）
+icon-192.png、icon-512.png、icon-maskable-512.png  主畫面圖示
 data/
   A.json               A 級必背 244 字
   B.json               B 級重要 1032 字
@@ -21,6 +24,7 @@ tools/
   csv-to-json.html     Excel 母檔轉 JSON 工具
   check.html           題庫檢查工具
   make_audio.py        產生發音音檔（在自己電腦上執行，不是網頁的一部分）
+  build-sw.mjs         更新離線功能的檔案清單（在自己電腦上執行）
 AGENTS.md              給 AI agent 的專案說明（修改程式前請 agent 先讀）
 CLAUDE.md              指向 AGENTS.md，供 Claude Code 自動讀取
 .nojekyll              讓 GitHub Pages 直接提供檔案，不經 Jekyll 處理
@@ -44,6 +48,22 @@ CLAUDE.md              指向 AGENTS.md，供 Claude Code 自動讀取
 - `grammar-exam.html`：文法專題測驗
 
 直接在電腦上雙擊開啟 HTML 時，瀏覽器的安全限制不允許讀取 `data/` 裡的檔案，只能用測驗頁的「上傳 JSON 題庫」測試。放上 GitHub Pages 後就沒有這個限制。
+
+## 安裝到手機、離線使用
+
+- **Android（Chrome）**：開啟網站，按右上角選單 →「安裝應用程式」或「加到主畫面」。
+- **iPhone（Safari）**：按分享按鈕 →「加入主畫面」。注意 iPhone 上主畫面的 App 和 Safari 的練習紀錄是分開的，要用首頁的「備份／還原紀錄」搬過去。
+- 第一次開啟後，四個頁面和所有題庫都會存在手機上，沒網路也能練習。
+- 發音音檔是「聽過的字才存」。沒網路時，沒聽過的字會改用手機內建的語音。
+- 有網路時一律先抓網站上的最新版，所以更新網站後學生重新整理就會看到新版。
+
+改了網站檔案之後，如果是在自己電腦上用 Claude 或 git 上傳，請先執行一次（會更新 `sw.js` 裡的檔案清單）：
+
+```
+node tools/build-sw.mjs
+```
+
+從 GitHub 網頁直接上傳新的頁面或題庫也可以，學生一樣會拿到新版。唯一的例外是**重做了發音音檔**：這時一定要執行上面的指令再上傳 `sw.js`，不然聽過那個字的學生會繼續聽到手機裡存的舊音檔。
 
 ## 更新題庫
 
