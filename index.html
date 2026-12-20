@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>學測英文單字練習</title>
+<!-- NoUploadWeb：搜尋與分享用的說明 -->
+<link rel="canonical" href="https://nouploadweb.com/vocab-quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoUploadWeb">
+<meta property="og:title" content="學測英文單字練習｜NoUploadWeb">
+<meta property="og:description" content="整理自歷屆學測與指考英文試題的高頻單字與片語，給高中生練習。免費、免註冊，資料只存在你自己的瀏覽器。">
+<meta property="og:url" content="https://nouploadweb.com/vocab-quiz/">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EEF2F5">
@@ -109,9 +116,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .rep .stamp{font-size:.8rem;color:var(--muted);margin-top:.75rem}
 .bk textarea{width:100%;min-height:6rem;font:inherit;font-size:.85rem;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:8px;padding:.5rem}
 .bk h3{font-size:1rem;margin:1.25rem 0 .25rem}
-.install{border:1.5px solid var(--red);background:var(--red-soft);border-radius:12px;padding:.85rem 1rem;margin:0 0 1rem}
-.install p{margin:0 0 .6rem}
-.install .btns{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
 footer{max-width:40rem;margin:0 auto;padding:0 1.25rem 2.5rem;color:var(--muted);font-size:.85rem}
 footer a{color:var(--muted)}
 </style>
@@ -121,7 +125,6 @@ footer a{color:var(--muted)}
 <section class="sheet">
   <h1>學測英文單字練習</h1>
   <p class="lead">整理自 106–115 學年度學測與指考英文試題的高頻單字、片語與綜合測驗。作答後可看解析、歷屆例句與中譯。</p>
-  <div id="install" class="install" hidden></div>
   <div id="study" class="study" hidden></div>
   <h2 class="sec">單字與片語</h2>
   <ul class="banks">
@@ -152,11 +155,25 @@ footer a{color:var(--muted)}
   <p class="note">題庫下方的「已掌握」是答對過、而且目前不在錯題本裡的字或題目；答錯會回到錯題本，掌握數也會跟著減少。</p>
   <p class="note">每天的目標是 20 題，單字、片語和綜合測驗（練習與測驗模式）的題數合併計算；文法專題測驗不列入。達成目標的日子會在日曆上塗滿，每 7 天內可以休息 1 天，連續天數不會中斷。「給老師的學習週報」可以截圖或複製文字繳交。</p>
   <p class="note">錯題本和練習紀錄只存在你目前使用的瀏覽器裡。換手機、換電腦或清除瀏覽資料前，請先用「備份／還原紀錄」下載備份檔，到新裝置再還原。</p>
+  <h2>常見問題</h2>
+  <p class="note"><b>要收費嗎？</b>免費使用，也不用註冊帳號。</p>
+  <p class="note"><b>沒有網路也能練習嗎？</b>打開過一次之後，題目和頁面會存在手機裡，沒網路也能練。單字發音要點過才會存下來，沒存過的字在離線時會改用手機內建的語音。</p>
+  <p class="note"><b>練習紀錄會上傳嗎？</b>不會。錯題本和練習紀錄只存在你目前使用的瀏覽器裡，所以換手機前要先備份。</p>
+  <p class="note"><b>題目從哪裡來？</b>整理自大學入學考試中心公布的 106–115 學年度學測與指考英文試題；C 級補強字的例句是自編的。</p>
+  <h2>加到手機主畫面</h2>
+  <p class="note">加到主畫面後，點圖示就能像 App 一樣全螢幕開啟，沒網路也能練習。</p>
+  <p class="note"><b>iPhone／iPad：</b>用 Safari 開啟本頁，按下方的「分享」按鈕（方框加向上箭頭），選「加入主畫面」。注意：主畫面的 App 和 Safari 的練習紀錄是分開的，可以用「備份／還原紀錄」把紀錄搬過去。</p>
+  <p class="note"><b>Android：</b>用 Chrome 開啟本頁，點右上角選單「⋮」，選「安裝應用程式」或「加到主畫面」。安裝的 App 和 Chrome 共用同一份紀錄。</p>
+  <p><button class="primary" id="installBtn" type="button" hidden>安裝到主畫面</button></p>
 </section>
 </main>
 <footer>
   題目內容整理自大學入學考試中心公布之歷屆試題，僅供學習使用。<a href="tools/csv-to-json.html">題庫轉檔工具</a>
 </footer>
+<!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
+<div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
+<script src="/shared/nuw.js" defer></script>
+
 <script>
 'use strict';
 /* ===== 每日目標、連續天數、學習週報、備份 =====
