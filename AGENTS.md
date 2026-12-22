@@ -214,10 +214,10 @@ Billy 希望學生能把網站安裝到手機主畫面、沒網路也能練習�
 
 ## 7-2. 舊站 gsat-english-site 的同步
 
-Billy 另有一個舊站 `chungyilin2005-sys/gsat-english-site`（網址 `https://chungyilin2005-sys.github.io/gsat-english-site/`），有 A、B、C 級三個單字學習頁（字卡、測驗、週計畫、列印字卡等）和一個文法頁。它的單字資料**內嵌在各頁的 `RAW_WORDS` 常數裡**，不讀本儲存庫的 JSON，所以母檔或本儲存庫的題庫修改後，舊站不會自己跟著更新。2026-10 發現舊站的 526 句例句落後（空格沒補回、混入選項列等），已同步一次。
+Billy 另有一個舊站 `chungyilin2005-sys/gsat-english-site`（網址 `https://nouploadweb.com/gsat-english-site/`，定位是「單字表與列印字卡」，兩站首頁互相連結），有 A、B、C 級三個單字學習頁（字卡、測驗、週計畫、列印字卡等）和一個文法頁。它的單字資料**內嵌在各頁的 `RAW_WORDS` 常數裡**，不讀本儲存庫的 JSON，所以母檔或本儲存庫的題庫修改後，舊站不會自己跟著更新。2026-10 發現舊站的 526 句例句落後（空格沒補回、混入選項列等），已同步一次。
 
 - 舊站的完整說明在它自己的 `AGENTS.md`。通常在 `C:\cowork\gsat-english-site`；沒有的話先 `git clone`。
-- A、B 級：本儲存庫的詞性與例句為準。在舊站資料夾執行 `node tools/sync-ab-from-quiz.js check <本儲存庫資料夾>` 看差異，確認後改 `apply`。只會改詞性和例句兩欄，舊站獨有的考頻資料不動。
+- A、B 級：本儲存庫的詞性、同字族與例句為準。在舊站資料夾執行 `node tools/sync-ab-from-quiz.js check <本儲存庫資料夾>` 看差異，確認後改 `apply`。只會改詞性、同字族和例句三欄，舊站獨有的考頻資料不動。
 - C 級：以 Excel 母檔為準（需要母檔裡的排名、Zipf、優先度）。執行 `python tools/sync-c-data.py C:\cowork\gsat-source\2_題庫母檔\C級題庫_母檔.xlsx`。
 - 兩個網站是各自的儲存庫，要分別 commit 與 push。改完先在本機開舊站頁面確認沒有錯誤。
 - 修改題庫內容時，順手問 Billy 要不要同步舊站，不要自行 push 舊站。
