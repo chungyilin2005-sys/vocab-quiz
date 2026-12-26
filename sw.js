@@ -7,7 +7,7 @@
    改完檔案要跑 `node tools/build-sw.mjs`，VERSION、AUDIO_VERSION 才會更新。 */
 
 // ==== 以下由 tools/build-sw.mjs 產生，請勿手改 ====
-const VERSION = '357a3c1abb';
+const VERSION = '0a3c3f1bb3';
 const AUDIO_VERSION = 'cb08313be8';
 const ASSETS = [
   'index.html',
